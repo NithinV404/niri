@@ -1,0 +1,22 @@
+
+//Firefox window rule
+    window-rule {
+        match app-id=r#"firefox$"# title="^Picture-in-Picture$"
+        open-floating true // Always float Firefox PiP windows
+    }
+
+//Helium-Browser
+    window-rule {
+        match app-id=r#"helium-browser$"# title="^Picture-in-Picture$"
+        open-floating true // Always float Firefox PiP windows
+    }
+
+    // Make all windows open with default width.
+    // window-rule {
+    //     open-maximized true
+    // }
+
+    window-rule {
+        geometry-corner-radius 10
+        clip-to-geometry true
+    }
