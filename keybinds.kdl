@@ -24,10 +24,10 @@ binds {
     XF86AudioLowerVolume                allow-when-locked=true { spawn-sh "qs ipc call audio decreaseVolume"; }
     XF86AudioMute                       allow-when-locked=true { spawn-sh "qs ipc call audio mute"; }
     XF86AudioMicMute                    allow-when-locked=true { spawn-sh "qs ipc call audio micmute"; }
-    XF86AudioNext                       allow-when-locked=true { spawn-sh "qs ipc call next"; }
-    XF86AudioPause                      allow-when-locked=true { spawn-sh "qs ipc call playPause"; }
-    XF86AudioPlay                       allow-when-locked=true { spawn-sh "qs ipc call playPause"; }
-    XF86AudioPrev                       allow-when-locked=true { spawn-sh "qs ipc call prev"; }
+    XF86AudioNext                       allow-when-locked=true { spawn-sh "qs ipc call media next"; }
+    XF86AudioPause                      allow-when-locked=true { spawn-sh "qs ipc call media playPause"; }
+    XF86AudioPlay                       allow-when-locked=true { spawn-sh "qs ipc call media playPause"; }
+    XF86AudioPrev                       allow-when-locked=true { spawn-sh "qs ipc call media prev"; }
 
     // ─── Window Movement and Focus ───
     MOD+Q                               { close-window; }
@@ -132,5 +132,5 @@ binds {
     // ─── Exit / Power ───
     CTRL+ALT+DELETE                      { spawn-sh "qs ipc call wlogout toggle"; } // Quickshell powermenu IPC
     MOD+SHIFT+P                          { power-off-monitors; } // Turn off screens (useful for OLED or privacy)
-    MOD+O                               repeat=false { toggle-overview; }
+    MOD+GRAVE                               repeat=false { toggle-overview; }
 }
