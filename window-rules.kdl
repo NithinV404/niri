@@ -7,8 +7,23 @@
 
 //Helium-Browser
     window-rule {
-        match app-id=r#"helium-browser$"# title="^Picture-in-Picture$"
+        match app-id=r#"brave-origin-beta$"# title="^Picture-in-Picture$"
         open-floating true // Always float Firefox PiP windows
+    }
+
+    window-rule {
+	match app-id="org.gnome.Ptyxis"
+	background-effect {
+	   blur true 
+	}
+    }
+
+    window-rule {
+	match app-id=" org.gnome.Nautilus"
+	background-effect {
+	   blur true
+	   xray false
+	}
     }
 
     // Make all windows open with default width.
@@ -17,7 +32,7 @@
     // }
 
     window-rule {
-
-        geometry-corner-radius 10
+	draw-border-with-background false
+        geometry-corner-radius 24
         clip-to-geometry true
     }

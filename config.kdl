@@ -1,14 +1,14 @@
 // Niri configuration for CachyOS
 // For documentation and full reference, see: https://github.com/YaLTeR/niri/wiki
 
-// ────────────── Input Configuration ──────────────
+
+ 
+
+// ─────────── Input Configuration ──────────────
 include "inputs.kdl"
 
 // ────────────── Output Configuration ──────────────
-output "DP-3" {
-    mode "1920x1080@143.999" // Set resolution and refresh rate
-    scale 1 // No scaling (use 2 for HiDPI)
-}
+include "outputs.kdl"
 
 // ────────────── Keybindings ──────────────
 include "keybinds.kdl"
@@ -19,8 +19,8 @@ include "startups.kdl"
 // ────────────── Layout Settings ──────────────
 include "layouts.kdl"
 
-// Matugen color include
-include "niri-colors.kdl"
+// ────────────── Matugen colors ────────────── 
+// include "niri-colors.kdl"
 
 // ────────────── Animation Settings ──────────────
 include "animations.kdl"
@@ -28,35 +28,10 @@ include "animations.kdl"
 // ────────────── Window Rules ──────────────
 include "window-rules.kdl"
 
+// ────────────── Layer Rules ────────────── 
+include "layer-rules.kdl"
+
 // ────────────── Environment Variables ──────────────
-// https://github.com/YaLTeR/niri/wiki/Configuration:-Miscellaneous#environment
+include "environment.kdl"
 
-    environment {
-        ELECTRON_OZONE_PLATFORM_HINT "auto"
-        QT_WAYLAND_DISABLE_WINDOWDECORATION "1"
-        XDG_CURRENT_DESKTOP "niri:GNOME"
-
-
-    }
-    debug {
-    	honor-xdg-activation-with-invalid-serial
-    	wait-for-frame-completion-before-queueing
-    }
-
-    prefer-no-csd
-
-    hotkey-overlay {
-        skip-at-startup
-    }
-
-    layer-rule {
-    match namespace="^wallpaper$"
-    place-within-backdrop true
-    }
-
-    layer-rule {
-    match namespace="neoshell:bar"
-    background-effect {
-        blur true
-    }
-    }
+include "noctalia.kdl"

@@ -1,0 +1,4 @@
+output "DP-3" {
+    mode "1920x1080@143.999" // Set resolution and refresh rate
+    scale 1 // No scaling (use 2 for HiDPI)
+}

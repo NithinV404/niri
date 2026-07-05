@@ -5,29 +5,25 @@ binds {
     MOD+RETURN                          hotkey-overlay-title="Open Terminal: Ptyxis" { spawn-sh "ptyxis --new-window"; }
 
     // Quickshell Launcher IPC
-    MOD+SPACE                           hotkey-overlay-title="Open App Launcher: qs-launcher" { spawn-sh "qs ipc call launcher toggle"; }
+    MOD+SPACE                           hotkey-overlay-title="Open App Launcher: qs-launcher" { spawn-sh "noctalia msg panel-toggle launcher"; }
 
     // Browser
-    MOD+B                               hotkey-overlay-title="Open Browser: helium" { spawn-sh "helium-browser";}
+    MOD+B                               hotkey-overlay-title="Open Browser: Brave Origin Beta" { spawn-sh "brave-origin-beta";}
 
     // File Manager
-    MOD+E                               hotkey-overlay-title="File Manager: nautilus" { spawn-sh "nautilus "; }
-
-    // Restart Quickshell
-    MOD+SHIFT+ALT+R                     hotkey-overlay-title="Restart Neoshell" { spawn-sh "qs -n"; }
-
+    MOD+E                               hotkey-overlay-title="File Manager: nautilus" { spawn-sh "nautilus"; }
 
     // ─── Audio Controls ───
     // Example volume keys mappings for PipeWire & WirePlumber.
     // The allow-when-locked=true property makes them work even when the session is locked.
-    XF86AudioRaiseVolume                allow-when-locked=true { spawn-sh "qs ipc call audio increaseVolume"; }
-    XF86AudioLowerVolume                allow-when-locked=true { spawn-sh "qs ipc call audio decreaseVolume"; }
-    XF86AudioMute                       allow-when-locked=true { spawn-sh "qs ipc call audio mute"; }
-    XF86AudioMicMute                    allow-when-locked=true { spawn-sh "qs ipc call audio micmute"; }
-    XF86AudioNext                       allow-when-locked=true { spawn-sh "qs ipc call media next"; }
-    XF86AudioPause                      allow-when-locked=true { spawn-sh "qs ipc call media playPause"; }
-    XF86AudioPlay                       allow-when-locked=true { spawn-sh "qs ipc call media playPause"; }
-    XF86AudioPrev                       allow-when-locked=true { spawn-sh "qs ipc call media prev"; }
+    XF86AudioRaiseVolume                allow-when-locked=true { spawn-sh "noctalia msg volume-up 1"; }
+    XF86AudioLowerVolume                allow-when-locked=true { spawn-sh "noctalia msg volume-down 2"; }
+    XF86AudioMute                       allow-when-locked=true { spawn-sh "noctalia msg volume-mute"; }
+    XF86AudioMicMute                    allow-when-locked=true { spawn-sh "noctalia msg mic-mute"; }
+    XF86AudioNext                       allow-when-locked=true { spawn-sh "noctalia msg media next"; }
+    XF86AudioPause                      allow-when-locked=true { spawn-sh "noctalia msg media toggle"; }
+    XF86AudioPlay                       allow-when-locked=true { spawn-sh "noctalia msg media toggle"; }
+    XF86AudioPrev                       allow-when-locked=true { spawn-sh "noctalia msg media prev"; }
 
     // ─── Window Movement and Focus ───
     MOD+Q                               { close-window; }
@@ -120,9 +116,8 @@ binds {
     MOD+W                               { toggle-column-tabbed-display; }
 
     // ─── Screenshots ───
-    CTRL+SHIFT+1                        { screenshot; }
-    CTRL+SHIFT+2                        { screenshot-screen; }
-    CTRL+SHIFT+3                        { screenshot-window; }
+    CTRL+SHIFT+1                        { spawn-sh "noctalia msg screenshot-fullscreen pick"; }
+    CTRL+SHIFT+2                        { spawn-sh "noctalia msg screenshot-region"; }
 
     // ─── Emergency Escape Key ───
     // Use this when a fullscreen app blocks your keybinds.
@@ -130,7 +125,7 @@ binds {
     MOD+ESCAPE                          allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
 
     // ─── Exit / Power ───
-    CTRL+ALT+DELETE                      { spawn-sh "qs ipc call wlogout toggle"; } // Quickshell powermenu IPC
+    CTRL+ALT+DELETE                      { spawn-sh "noctalia msg panel-toggle session"; } // Quickshell powermenu IPC
     MOD+SHIFT+P                          { power-off-monitors; } // Turn off screens (useful for OLED or privacy)
-    MOD+GRAVE                               repeat=false { toggle-overview; }
+    MOD+GRAVE                            repeat=false { toggle-overview; }
 }
