@@ -12,27 +12,28 @@
     }
 
     window-rule {
-	match app-id="org.gnome.Ptyxis"
-	background-effect {
-	   blur true 
-	}
+    match app-id="Nautilus"
+        opacity 0.8
+        background-effect {
+            blur true
+        }
     }
 
     window-rule {
-	match app-id=" org.gnome.Nautilus"
-	background-effect {
-	   blur true
-	   xray false
-	}
+    match app-id="Ptyxis"
+        opacity 0.8
+        background-effect {
+            blur true
+        }
     }
 
     // Make all windows open with default width.
-    // window-rule {
-    //     open-maximized true
-    // }
+    window-rule {
+        open-maximized false
+    }
 
     window-rule {
 	draw-border-with-background false
-        geometry-corner-radius 24
+        geometry-corner-radius 12
         clip-to-geometry true
     }

@@ -1,7 +1,8 @@
     layout {
         gaps 4 // Gap between windows
-        center-focused-column "never" // Don’t auto-center focused column
+        center-focused-column "on-overflow" // Don’t auto-center focused column
 	    background-color "transparent"
+		default-column-display "tabbed"
 
         preset-column-widths {
             proportion 0.33333
@@ -10,9 +11,9 @@
         }
 
 	struts{
-	  left 2 
-	  right 2 
-	  top 0 
+	  left 2
+	  right 2
+	  top 0
 	  bottom 0
 	}
 
@@ -25,9 +26,9 @@
         }
 
         shadow {
-            softness 30
+            on
+            softness 10
             spread 5
-            offset x=0 y=5
             draw-behind-window true
         }
     }

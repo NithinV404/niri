@@ -8,7 +8,7 @@ binds {
     MOD+SPACE                           hotkey-overlay-title="Open App Launcher: qs-launcher" { spawn-sh "noctalia msg panel-toggle launcher"; }
 
     // Browser
-    MOD+B                               hotkey-overlay-title="Open Browser: Brave Origin Beta" { spawn-sh "brave-origin-beta";}
+    MOD+B                               hotkey-overlay-title="Open Browser: Brave Origin Beta" { spawn-sh "brave-origin";}
 
     // File Manager
     MOD+E                               hotkey-overlay-title="File Manager: nautilus" { spawn-sh "nautilus"; }
